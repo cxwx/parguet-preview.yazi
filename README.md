@@ -33,34 +33,20 @@ run = "parquet-preview"
 
 ## Preview
 
-The plugin displays:
-
-- **File Info** - Number of rows and columns
-- **Schema** - Column names and data types
-- **First 10 Rows** - Preview of actual data
+The plugin runs `duckdb -c "DESCRIBE SELECT * FROM file.parquet"` to display the schema (column names and types).
 
 Example output:
 
 ```
-Parquet File
-  Rows: 1000000
-  Columns: 5
-
-Schema:
-  id: BIGINT
-  name: VARCHAR
-  timestamp: TIMESTAMP
-  value: DOUBLE
-  category: VARCHAR
-
-First 10 Rows:
-  ┌─────────┬──────────┬─────────────────────┬──────────┬──────────┐
-  │   id    │   name   │     timestamp       │  value   │ category │
-  │ int64   │ varchar  │      timestamp      │  double  │ varchar  │
-  ├─────────┼──────────┼─────────────────────┼──────────┼──────────┤
-  │       1 │ Item A   │ 2024-01-15 10:30:00 │   123.45 │ A        │
-  │       2 │ Item B   │ 2024-01-15 11:00:00 │   456.78 │ B        │
-  └─────────┴──────────┴─────────────────────┴──────────┴──────────┘
+┌─────────────┬─────────────┬─────────┬─────────┬─────────┬─────────┐
+│ column_name │ column_type │  null   │   key   │ default │  extra  │
+│   varchar   │   varchar   │ varchar │ varchar │ varchar │ varchar │
+├─────────────┼─────────────┼─────────┼─────────┼─────────┼─────────┤
+│ id          │ BIGINT      │ YES     │         │         │         │
+│ name        │ VARCHAR     │ YES     │         │         │         │
+│ timestamp   │ TIMESTAMP   │ YES     │         │         │         │
+│ value       │ DOUBLE      │ YES     │         │         │         │
+└─────────────┴─────────────┴─────────┴─────────┴─────────┴─────────┘
 ```
 
 ## License
